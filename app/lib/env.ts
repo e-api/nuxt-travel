@@ -1,0 +1,24 @@
+import { z } from "zod"
+import tryParseEnv from "./try-parse-env"
+
+const EnvSchema = z.object({
+    NODE_ENV: z.string(),
+    POSTGRESQL_DATABASE_URL: z.string(), // Optional Database Selection
+    TURSO_DATABASE_URL: z.string(), // Optional Database Selection
+    TURSO_AUTH_TOKEN: z.string(), // Optional Database Selection
+    BETTER_AUTH_SECRET: z.string(),
+    GITHUB_CLIENT_ID: z.string(),
+    GITHUB_CLIENT_SECRET: z.string(),
+    S3_ENDPOINT: z.string(),
+    S3_ACCESS_KEY: z.string(),
+    S3_ACCESS_SECRET: z.string(),
+    S3_REGION: z.string(),
+    S3_BUCKET: z.string(),
+    S3_BUCKET_URL: z.string()
+})
+
+export type EnvSchema = z.infer<typeof EnvSchema>
+
+tryParseEnv(EnvSchema)
+
+export default EnvSchema.parse(process.env)
